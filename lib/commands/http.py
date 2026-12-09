@@ -34,6 +34,9 @@ def main(
     sccmpush_client : str   = typer.Option(None, "--sccm-push-cn", "-spcn", help="[Mandatory with --sccm-push] client name to be registerd when performing sccm push attack which should be a controlled & reachable IP/FQDN)"),
     sccmpush_anon   : bool  = typer.Option(False, "--sccm-push-anonymous", "-spanon", help="try to perform sccm push without credentials"),
     altauth         : bool  = typer.Option(False, "--altauth", help="Connect to Management Point using alt_auth URL (https://<MP>/ccm_system_altauth/request"),
+    reuse_key       : str   = typer.Option(None, "--reuse-key", "-rk", help="[sccm push] Path to the private key (PEM) of an already-registered client, to trigger the push without creating a machine account. Use with -rg."),
+    reuse_guid      : str   = typer.Option(None, "--reuse-guid", "-rg", help="[sccm push] GUID of the already-registered client matching --reuse-key."),
+    from_device     : str   = typer.Option(None, "--from-device", "-fd", help="[sccm push] Directory holding a registered client (key.pem + guid.txt), as dropped by sccmhunter, SCCMSecrets or NTLM-relay loot. Convenience wrapper over --reuse-key/--reuse-guid."),
     platform_id     : str   = typer.Option("Microsoft Windows NT Workstation 2010.0","--sccm-push-plid", "-sppid", help="[Optional] Specify the plateformID when performing sccm push attack (ex: Microsoft Windows NT Server 10.0)")
     ):
 
@@ -43,7 +46,8 @@ def main(
                             kerberos=kerberos, no_pass=no_pass, hashes=hashes, aes=aes, debug=debug, auto=auto, channel_binding=channel_binding, signing=signing,
                             computer_pass=computer_pass, computer_name=computer_name, computer_hash=computer_hash,
                             computer_kerberos=computer_kerberos, computer_aes=computer_aes, uuid=uuid, mp=mp,
-                            sp=sccmpush, spcn=sccmpush_client,sppid=platform_id, spanon=sccmpush_anon,altauth=altauth, sleep=sleep, logs_dir=logs_dir)
+                            sp=sccmpush, spcn=sccmpush_client,sppid=platform_id, spanon=sccmpush_anon,altauth=altauth,
+                            reuse_key=reuse_key, reuse_guid=reuse_guid, from_device=from_device, sleep=sleep, logs_dir=logs_dir)
     httphunter.run()
 
 
